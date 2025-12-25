@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование сотрудника</title>
+    <style>
+        /* Аналогичный стиль */
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 3rem 2.5rem;
+        }
+        h2 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin: 0 0 2.5rem 0;
+            color: #0f172a;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        input[type="text"], input[type="date"] {
+            padding: 0.9rem 1.1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+        }
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-save {
+            background: #3b82f6;
+            color: white;
+            border: none;
+        }
+        .btn-save:hover {
+            background: #2563eb;
+        }
+        .btn-cancel {
+            background: transparent;
+            color: #ef4444;
+            border: 2px solid #ef4444;
+        }
+        .btn-cancel:hover {
+            background: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Редактирование сотрудника ID: {{ employee.employee_id }}</h2>
+        <form method="POST">
+            <label for="last_name">Фамилия</label>
+            <input type="text" id="last_name" name="last_name" value="{{ employee.last_name }}" required>
+
+            <label for="address">Адрес</label>
+            <input type="text" id="address" name="address" value="{{ employee.address }}">
+
+            <label for="birth_date">Дата рождения</label>
+            <input type="date" id="birth_date" name="birth_date" value="{{ employee.birth_date }}">
+
+            <label for="position">Должность</label>
+            <input type="text" id="position" name="position" value="{{ employee.position }}" required>
+
+            <label for="hire_date">Дата найма</label>
+            <input type="date" id="hire_date" name="hire_date" value="{{ employee.hire_date }}" required>
+
+            <label for="department_id">ID отдела</label>
+            <input type="text" id="department_id" name="department_id" value="{{ employee.department_id }}" required>
+
+            <div class="buttons">
+                <button type="submit" name="action" value="save" class="btn btn-save">Сохранить изменения</button>
+                <button type="submit" name="action" value="cancel" class="btn btn-cancel">Не сохранять изменения</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

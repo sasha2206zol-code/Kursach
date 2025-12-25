@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выберите тип запроса</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin: 0 0 3rem 0;
+      color: #0f172a;
+    }
+    .btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .btn {
+      display: block;
+      padding: 1.2rem;
+      background: #3b82f6;
+      color: white;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: all 0.2s;
+      box-shadow: 0 6px 20px rgba(59,130,246,0.25);
+    }
+    .btn:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(59,130,246,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #3b82f6;
+      border: 2px solid #3b82f6;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Выберите тип запроса</h2>
+    <div class="btn-list">
+      <a href="/query/department" class="btn">Сотрудники по отделу</a>
+      <a href="/query/limit" class="btn">Телефоны по лимиту</a>
+    </div>
+    <a href="/" class="btn btn-outline">На главную</a>
+  </div>
+</body>
+</html>

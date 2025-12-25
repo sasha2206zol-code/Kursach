@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание отчёта</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin: 0 0 2.5rem 0;
+      color: #0f172a;
+    }
+    .message {
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    .success {
+      background: #f0fdf4;
+      color: #166534;
+      border: 2px solid #bbf7d0;
+    }
+    .error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 2px solid #fecaca;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      text-align: left;
+    }
+    label {
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+    input[type="text"] {
+      padding: 0.9rem 1.1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+    }
+    .btn {
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.8rem;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #3b82f6;
+      border: 2px solid #3b82f6;
+    }
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .buttons a {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+      .buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Создание отчёта по платежам</h2>
+
+    {% if message %}
+    <div class="message {{ 'success' if 'успешно' in message.lower() else 'error' }}">
+      {{ message }}
+    </div>
+    {% endif %}
+
+    <form action="" method="POST">
+      <div>
+        <label for="month">Месяц отчёта</label>
+        <input type="text" name="month" id="month" placeholder="Например: 1, 2, 3, ..., 12" required>
+      </div>
+
+      <div>
+        <label for="year">Год отчёта</label>
+        <input type="text" name="year" id="year" placeholder="Например: 2025" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        Создать отчёт
+      </button>
+    </form>
+
+    <div class="buttons">
+      <a href="/reports" class="btn btn-outline">Назад к отчётам</a>
+      <a href="/" class="btn btn-outline">На главную</a>
+    </div>
+  </div>
+
+</body>
+</html>

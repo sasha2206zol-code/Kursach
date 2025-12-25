@@ -1,0 +1,1 @@
+CALL corporate_phones.create_bill_report(%s, %s);

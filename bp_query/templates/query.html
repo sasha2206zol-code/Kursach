@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ query_type_text }}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      padding: 3rem 2.5rem;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin: 0 0 2.5rem 0;
+      color: #0f172a;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    label {
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+    input[type="text"],
+    input[type="number"] {
+      padding: 0.9rem 1.1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .price-range-separator {
+      font-weight: 600;
+      color: #64748b;
+      font-size: 1.3rem;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.8rem;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      box-shadow: 0 6px 20px rgba(59,130,246,0.25);
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #3b82f6;
+      border: 2px solid #3b82f6;
+    }
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .buttons a {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+      .buttons { flex-direction: column; }
+      .buttons a { min-width: auto; }
+      .price-range { flex-direction: column; gap: 1rem; }
+      .price-range input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>{{ query_type_text }}</h2>
+    <form action="/query/execute" method="POST">
+      <input type="hidden" name="query_type" value="{{ query_type }}">
+
+      {% if query_type == 'department' %}
+      <div class="form-group">
+        <label for="department_id">ID отдела</label>
+        <input type="text" name="department_id" id="department_id" placeholder="Например: 1 (IT), 2 (HR)" required>
+      </div>
+      {% elif query_type == 'limit' %}
+      <div class="form-group">
+        <label>Диапазон лимита (рублей)</label>
+        <div class="price-range">
+          <input type="number" name="min_limit" placeholder="От" step="1" min="0" value="0" required>
+          <span class="price-range-separator">—</span>
+          <input type="number" name="max_limit" placeholder="До" step="1" min="0" value="10000" required>
+        </div>
+      </div>
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary">Выполнить запрос</button>
+    </form>
+    <div class="buttons">
+      <a href="/query" class="btn btn-outline">Назад к запросам</a>
+      <a href="/" class="btn btn-outline">На главную</a>
+    </div>
+  </div>
+</body>
+</html>

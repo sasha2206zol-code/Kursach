@@ -1,0 +1,19 @@
+{
+  "admin": [
+    "bp_access",
+    "bp_report",
+    "bp_query",
+    "bp_employee"
+  ],
+  "report": [
+    "bp_access",
+    "bp_report"
+  ],
+  "query": [
+    "bp_access",
+    "bp_query"
+  ],
+  "guest": [
+    "bp_access"
+  ]
+}

@@ -1,0 +1,1 @@
+CALL corporate_phones.create_payment_report(%s, %s);

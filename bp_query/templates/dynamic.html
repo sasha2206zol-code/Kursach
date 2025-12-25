@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"width=device-width, initial-scale=1.0">
+  <title>{{ prod_title }}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      padding: 2.5rem;
+      overflow: hidden;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 2.5rem 0;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+    thead th {
+      background: #3b82f6;
+      color: white;
+      padding: 1rem 1.2rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    tbody tr {
+      background: #f8fafc;
+      transition: background 0.2s;
+    }
+    tbody tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+    tbody tr:hover {
+      background: #e0e7ff;
+    }
+    tbody td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    tbody td:first-child {
+      font-weight: 600;
+      color: #1e40af;
+    }
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      min-width: 180px;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #3b82f6;
+      border: 2px solid #3b82f6;
+    }
+    .btn-outline:hover {
+      background: #3b82f6;
+      color: white;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 1.5rem; }
+      h2 { font-size: 1.7rem; }
+      table { font-size: 0.94rem; }
+      thead th, tbody td { padding: 0.75rem 0.6rem; }
+      .buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>{{ title }}</h2>
+      <table>
+        <thead>
+          <tr>
+            {% if 'отдел' in title %}
+              <th>Фамилия</th>
+              <th>Должность</th>
+              <th>Отдел</th>
+              <th>Телефон</th>
+            {% else %}
+              <th>Телефон</th>
+              <th>Лимит (руб)</th>
+              <th>Сотрудник</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for result in results %}
+          <tr>
+            <td>{{ result[0] }}</td>
+            <td>{{ result[1] }}</td>
+            <td>{{ result[2] }}</td>
+            {% if 'отдел' in title %}
+              <td>{{ result[3] }}</td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="buttons">
+        <a href="/query" class="btn btn-primary">Новый запрос</a>
+        <a href="/" class="btn btn-outline">На главную</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доступ запрещён</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      padding: 3.5rem 3rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin: 0 0 1.5rem 0;
+    }
+    p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0 0 2.5rem 0;
+    }
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      min-width: 180px;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(59,130,246,0.3);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #64748b;
+      border: 2px solid #e2e8f0;
+    }
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Доступ запрещён</h1>
+    <p>У вас недостаточно прав для доступа к этой функции.</p>
+    <p>Обратитесь к администратору системы, если доступ должен быть предоставлен.</p>
+
+    <div class="buttons">
+      <a href="/" class="btn btn-primary">В главное меню</a>
+      <button onclick="history.back()" class="btn btn-secondary">Вернуться назад</button>
+    </div>
+  </div>
+
+</body>
+</html>
